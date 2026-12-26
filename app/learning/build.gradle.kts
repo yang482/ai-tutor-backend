@@ -33,7 +33,7 @@ dependencies {
     runtimeOnly("org.postgresql:postgresql")
     testImplementation(project(":adapter:ai"))
     testImplementation(project(":adapter:image"))
-    testImplementation(platform("org.springframework.ai:spring-ai-bom:2.1.0"))
+    testImplementation(platform("org.springframework.ai:spring-ai-bom:2.1.1"))
     testImplementation("org.springframework.ai:spring-ai-starter-model-openai")
     testImplementation("com.h2database:h2")
     testImplementation("org.flywaydb:flyway-core")

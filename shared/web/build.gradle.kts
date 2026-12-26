@@ -8,5 +8,5 @@ dependencies {
     implementation("org.springframework.data:spring-data-commons")
     // AccountService의 트랜잭션 애너테이션 값을 컴파일러가 읽을 수 있게 한다.
     compileOnly("org.springframework:spring-tx")
-    implementation("org.bouncycastle:bcprov-jdk18on:1.84")
+    implementation("org.bouncycastle:bcprov-jdk18on:1.87")
 }

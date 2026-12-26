@@ -22,6 +22,6 @@ tasks.test {
 dependencies {
     // 경계 검사가 학습 앱과 그 영역·어댑터 모듈의 클래스를 읽는다.
     testRuntimeOnly(project(":app:learning"))
-    testImplementation("com.tngtech.archunit:archunit-junit5:1.4.1")
+    testImplementation("com.tngtech.archunit:archunit-junit5:1.5.1")
     testImplementation("com.h2database:h2")
 }
