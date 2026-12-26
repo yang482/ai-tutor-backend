@@ -1,0 +1,2 @@
+org.springframework.boot.diagnostics.FailureAnalyzer=\
+com.aitutor.shared.web.auth.InvalidJwtKeyFailureAnalyzer

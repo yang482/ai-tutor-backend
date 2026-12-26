@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:18
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_DB: aitutor
+      POSTGRES_USER: aitutor
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - postgres18-data:/var/lib/postgresql
+volumes:
+  postgres18-data:

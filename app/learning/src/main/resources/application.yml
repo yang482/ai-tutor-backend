@@ -1,0 +1,72 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+spring:
+  config:
+    import: "optional:file:./.env[.properties]"
+  # .env에 적은 프로필도 적용한다. Spring은 파일 안의 SPRING_PROFILES_ACTIVE를 스스로 읽지 않는다.
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:}
+  application:
+    name: ai-tutor-learning
+  mvc:
+    problemdetails:
+      enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: false
+  sql:
+    init:
+      mode: never
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/aitutor}
+    username: ${DB_USER:aitutor}
+    password: ${DB_PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  ai:
+    model:
+      chat: none
+      decision: none
+      embedding: none
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
+logging:
+  group:
+    ai-tutor-dev:
+      - com.aitutor
+      - org.springframework.web.servlet.DispatcherServlet
+      - org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping
+      - org.springframework.security.web.FilterChainProxy
+      - org.springframework.security.web.csrf.CsrfFilter
+  level:
+    ai-tutor-dev: ${AITUTOR_DEV_LOG_LEVEL:INFO}
+aitutor:
+  ai:
+    prompts:
+      location: "${AITUTOR_AI_PROMPTS_LOCATION:classpath:/tutor-prompts}"
+  storage:
+    root: ${AITUTOR_STORAGE_ROOT:../ai-tutor-data/problem-images}
+  web:
+    allow-all-origins: ${ALLOW_ALL:false}
+    allowed-origins: "${LEARNING_ALLOWED_ORIGINS:}"
+  auth:
+    jwt-key: ${AITUTOR_AUTH_JWT_KEY:}
+    csrf-enabled: ${AITUTOR_AUTH_CSRF_ENABLED:true}
+    permit-all:
+      get:
+        - /api/auth/csrf
+      post:
+        - /api/auth/register
+        - /api/auth/login
+        - /api/auth/refresh
+        - /api/auth/logout
+      any-method:
+        - /error

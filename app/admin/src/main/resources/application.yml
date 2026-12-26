@@ -1,0 +1,34 @@
+server:
+  address: ${ADMIN_SERVER_ADDRESS:127.0.0.1}
+  port: ${ADMIN_SERVER_PORT:8081}
+spring:
+  config:
+    import: "optional:file:./.env[.properties]"
+  # .env에 적은 프로필도 적용한다. Spring은 파일 안의 SPRING_PROFILES_ACTIVE를 스스로 읽지 않는다.
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:}
+  application:
+    name: ai-tutor-admin
+  mvc:
+    problemdetails:
+      enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: false
+  sql:
+    init:
+      mode: never
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/aitutor}
+    username: ${ADMIN_DB_USER:${DB_USER:aitutor}}
+    password: ${ADMIN_DB_PASSWORD:${DB_PASSWORD}}
+aitutor:
+  web:
+    allow-all-origins: ${ALLOW_ALL:false}
+    allowed-origins: "${ADMIN_ALLOWED_ORIGINS:}"
+  admin:
+    auth:
+      jwt-key: ${AITUTOR_ADMIN_AUTH_JWT_KEY:}

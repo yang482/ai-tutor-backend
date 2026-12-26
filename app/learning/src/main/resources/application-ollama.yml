@@ -1,0 +1,10 @@
+spring:
+  ai:
+    model:
+      chat: openai
+    openai:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434/v1}
+      api-key: ollama
+      timeout: ${OLLAMA_TIMEOUT:180s}
+      chat:
+        model: ${OLLAMA_MODEL:gemma4:12b}
