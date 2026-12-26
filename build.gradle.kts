@@ -9,7 +9,7 @@ subprojects {
 
     // :app:learning과 :context:learning처럼 이름이 같은 모듈의 좌표가 겹치지 않도록 상위 디렉터리를 그룹에 넣는다.
     group = if (parent == rootProject) "com.aitutor" else "com.aitutor.${parent!!.name}"
-    version = "1.0.0"
+    version = "1.0.1"
 
     repositories {
         mavenCentral()

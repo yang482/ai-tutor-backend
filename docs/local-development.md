@@ -31,8 +31,8 @@
 
 ```sh
 ./gradlew :app:admin:bootJar
-java -jar app/admin/build/libs/admin-1.0.0.jar create-admin admin "관리자"   # create-admin <loginId> <nickname>
-java -jar app/admin/build/libs/admin-1.0.0.jar reset-password admin           # reset-password <loginId>
+java -jar app/admin/build/libs/admin-1.0.1.jar create-admin admin "관리자"   # create-admin <loginId> <nickname>
+java -jar app/admin/build/libs/admin-1.0.1.jar reset-password admin           # reset-password <loginId>
 ```
 
 `reset-password`는 부모와 관리자 계정에 사용합니다. 재설정하면 그 계정은 모든 기기에서 로그아웃됩니다. 학생 비밀번호는 부모가 재설정합니다.
@@ -75,5 +75,5 @@ RUN_OLLAMA_TESTS=true ./gradlew :app:learning:test --tests '*OllamaPromptTests'
 ## 배포 순서
 
 1. `./gradlew bootJar`로 세 앱의 JAR을 만듭니다.
-2. DB 환경 변수를 지정하고 `java -jar app/db-migration/build/libs/db-migration-1.0.0.jar`를 실행합니다. 종료 코드가 `0`인지 확인합니다.
+2. DB 환경 변수를 지정하고 `java -jar app/db-migration/build/libs/db-migration-1.0.1.jar`를 실행합니다. 종료 코드가 `0`인지 확인합니다.
 3. 학습 서버와 관리자 서버의 JAR을 시작합니다.
