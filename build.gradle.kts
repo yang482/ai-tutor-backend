@@ -1,5 +1,5 @@
 plugins {
-    id("org.springframework.boot") version "4.2.0" apply false
+    id("org.springframework.boot") version "4.2.1" apply false
 }
 
 subprojects {
@@ -24,7 +24,7 @@ subprojects {
     }
 
     dependencies {
-        add("implementation", platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
+        add("implementation", platform("org.springframework.boot:spring-boot-dependencies:4.2.1"))
         add("testImplementation", "org.springframework.boot:spring-boot-starter-test")
         add("testRuntimeOnly", "org.junit.platform:junit-platform-launcher")
     }
