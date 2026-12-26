@@ -1,0 +1,23 @@
+name: Dependency submission
+
+# GitHub는 Gradle 의존성을 스스로 읽지 못하므로, Dependabot 취약점 알림에 쓸 목록을 보낸다.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/dependency-submission@v6
+        with:
+          cache-provider: basic
